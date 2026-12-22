@@ -106,8 +106,14 @@ prints the report automatically instead of opening the interactive view.
 - **"Unknown account" / "Account 1a2b3c4d"**: account names are picked up from the account you're
   currently signed in to. Older sessions from other accounts show a short ID instead.
 - **More than one Claude config folder?** Point it at all of them:
-  `CLAUDE_CONFIG_DIRS=~/.claude,~/.claude-work claude-usage`
-- **Privacy:** it only reads files on your computer and makes no network requests.
+  `CLAUDE_CONFIG_DIRS=~/.claude,~/.claude-work claude-usage`. `CLAUDE_CONFIG_DIR` is honoured too.
+- **The first run reads all your history, so it can take a few seconds.** After that it remembers
+  what it has read and only reads new lines, so it opens almost instantly. The cache lives in
+  `~/.cache/claude-usage` (`%LOCALAPPDATA%\claude-usage` on Windows) and is safe to delete.
+- **Works on macOS, Linux and Windows**, from any folder, including the top of a drive (`/` or `C:\`)
+  to see everything.
+- **Privacy:** it only reads files on your computer (and writes its cache there) and makes no
+  network requests.
 
 ---
 
