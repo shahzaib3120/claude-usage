@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude usage</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <div class="brand">
+      <span class="title">Claude usage</span>
+      <span class="divider" aria-hidden="true"></span>
+      <span class="eyebrow">Local usage dashboard</span>
+    </div>
+  </header>
+
+  <div class="nav">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="claude">Claude Code</button>
+      <button role="tab" data-tab="keys">API keys</button>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Date range">
+        <button data-days="7">7 days</button>
+        <button data-days="30" aria-pressed="true">30 days</button>
+        <button data-days="90">90 days</button>
+      </div>
+      <button id="refresh" class="btn">Refresh</button>
+    </div>
+  </div>
+
+  <section id="claude-view" hidden>
+    <form id="folder-form" class="folder">
+      <label for="folder" class="eyebrow">Folder</label>
+      <input id="folder" autocomplete="off" spellcheck="false">
+      <button class="btn">Show</button>
+      <p class="hint">We count every Claude Code session you ran in this folder or anything inside it, across all the accounts you've signed in with. Cost is an estimate at API rates.</p>
+    </form>
+    <div id="claude-out"></div>
+  </section>
+
+  <section id="keys-view" hidden>
+    <section id="summary" class="tiles"></section>
+    <section id="cards"></section>
+
+    <details id="manage" class="panel">
+      <summary>Manage keys</summary>
+      <ul id="key-list"></ul>
+      <form id="add-key">
+        <select name="provider" id="provider" aria-label="Provider"></select>
+        <input name="label" placeholder="Label (e.g. Work org)" autocomplete="off">
+        <input name="key" type="password" placeholder="API key" required autocomplete="off">
+        <button class="btn primary">Add key</button>
+        <p class="hint" id="key-hint"></p>
+      </form>
+      <p class="hint">Keys are stored only in <code>keys.json</code> next to the server (permissions 600) and never sent to this page.</p>
+    </details>
+  </section>
+</div>
+<div id="tooltip" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

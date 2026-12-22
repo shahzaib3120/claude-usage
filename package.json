@@ -1,0 +1,15 @@
+{
+  "name": "claude-usage",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code usage for a folder: terminal report (npx) and local dashboard",
+  "bin": {
+    "claude-usage": "bin/claude-usage.js"
+  },
+  "files": ["bin", "lib", "providers", "public", "server.js"],
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" }
+}
